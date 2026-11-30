@@ -254,6 +254,13 @@ Better structure and better grasp (both precision and power). No need to print s
 ![d2e57534a9e55a3d4dc0d644242cd044](https://github.com/user-attachments/assets/e814ed0a-72ce-43ad-80bf-5f03b7f16b90)
 
 [→ Find on XLeRobot](https://github.com/Vector-Wangel/XLeRobot/tree/main/hardware)
+
+#### 8. Parallel Linkage Gripper
+A linkage-driven parallel gripper for the SO-101 follower, made to avoid the sheared or misaligned teeth of printed rack-and-pinion parallel grippers. PLA linkages and rail, TPU fingertips, 35 mm of travel, the standard STS3215 gripper motor, and an integrated wrist camera mount (U20CAM-1080p-1). Used on both arms of the bimanual SO-101 platform in the Fixate paper (IEEE RA-L, 2026).
+
+[→ View README](Optional/Parallel_Linkage_Gripper/README.md)
+
+<img src="Optional/Parallel_Linkage_Gripper/parallel_linkage_gripper.png" alt="Parallel Linkage Gripper" width="150">
 </details>
 
 ## Debugging Motors
