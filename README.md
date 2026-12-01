@@ -254,6 +254,13 @@ Better structure and better grasp (both precision and power). No need to print s
 ![d2e57534a9e55a3d4dc0d644242cd044](https://github.com/user-attachments/assets/e814ed0a-72ce-43ad-80bf-5f03b7f16b90)
 
 [→ Find on XLeRobot](https://github.com/Vector-Wangel/XLeRobot/tree/main/hardware)
+
+#### 8. SO-101 Tool Changer
+A passive 3D printed tool changer for the SO-101 follower arm, with a master on the wrist (it replaces the stock gripper body and reuses the gripper servo), a coupler on each tool and a dock on the bench, held together with a 45 degree wrist-roll twist-lock.
+
+[→ View README](Optional/SO101_Tool_Changer/README.md)
+
+<img src="Optional/SO101_Tool_Changer/so101_tool_changer.png" alt="SO-101 Tool Changer" width="150">
 </details>
 
 ## Debugging Motors
