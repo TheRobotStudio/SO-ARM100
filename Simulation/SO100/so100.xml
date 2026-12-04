@@ -1,0 +1,118 @@
+<?xml version="1.0" ?>
+<!-- MuJoCo (MJCF) counterpart of so100.urdf: same links, joint frames, axes, ranges,
+     inertials and meshes, so both files describe the same kinematic chain and zero pose.
+     Joint names match the SO-100 follower motors in LeRobot. -->
+<mujoco model="so100">
+  <compiler angle="radian" meshdir="assets" autolimits="true"/>
+  <default>
+    <default class="so100">
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2"/>
+      </default>
+      <default class="collision">
+        <geom type="mesh" group="3"/>
+      </default>
+    </default>
+    <!-- STS3215 joint and actuator parameters, identical to the SO-101 MJCF files -->
+    <default class="sts3215">
+      <geom contype="0" conaffinity="0"/>
+      <joint damping="0.60" frictionloss="0.052" armature="0.028"/>
+      <!-- These gains are not a 1-to-1 mapping of the servo gains used in
+           Lerobot. These position gains and forces were calculated according to
+           https://github.com/Gregory119/RBE501-RL-arm-project/blob/main/gymnasium_env/README.md,
+           assuming that the servo proportional gain is set to 16. -->
+      <position kp="998.22" kv="2.731" forcerange="-2.94 2.94"/>
+    </default>
+  </default>
+  <worldbody>
+    <!-- Link base (fixed to the world; approximate inertial values, as in so100.urdf) -->
+    <body name="base" childclass="so100">
+      <inertial pos="0 0 0" mass="1.0" diaginertia="0.01 0.01 0.01"/>
+      <geom class="visual" mesh="Base" material="3d_printed"/>
+      <geom class="visual" mesh="Base_Motor" material="sts3215"/>
+      <geom class="collision" mesh="Base"/>
+      <!-- Link shoulder -->
+      <body name="shoulder" pos="0 -0.0452 0.0165" quat="0.707109 0.707105 0 0">
+        <joint name="shoulder_pan" axis="0 1 0" range="-2 2" class="sts3215"/>
+        <inertial pos="-9.07886e-05 0.0590972 0.031089" mass="0.119226" diaginertia="5.94278e-05 5.89975e-05 3.13712e-05"/>
+        <geom class="visual" mesh="Rotation_Pitch" material="3d_printed"/>
+        <geom class="visual" mesh="Rotation_Pitch_Motor" material="sts3215"/>
+        <geom class="collision" mesh="Rotation_Pitch"/>
+        <!-- Link upper_arm -->
+        <body name="upper_arm" pos="0 0.1025 0.0306" quat="0.62161 -0.783327 0 0">
+          <joint name="shoulder_lift" axis="1 0 0" range="0 3.5" class="sts3215"/>
+          <inertial pos="-1.72052e-05 0.0701802 0.00310545" mass="0.162409" diaginertia="0.000213312 0.000167164 7.01522e-05"/>
+          <geom class="visual" mesh="Upper_Arm" material="3d_printed"/>
+          <geom class="visual" mesh="Upper_Arm_Motor" material="sts3215"/>
+          <geom class="collision" mesh="Upper_Arm"/>
+          <!-- Link lower_arm -->
+          <body name="lower_arm" pos="0 0.11257 0.028" quat="0.707109 0.707105 0 0">
+            <joint name="elbow_flex" axis="1 0 0" range="-3.14158 0" class="sts3215"/>
+            <inertial pos="-0.00339604 0.00137796 0.0768007" mass="0.147968" diaginertia="0.000138803 0.000107748 4.84242e-05"/>
+            <geom class="visual" mesh="Lower_Arm" material="3d_printed"/>
+            <geom class="visual" mesh="Lower_Arm_Motor" material="sts3215"/>
+            <geom class="collision" mesh="Lower_Arm"/>
+            <!-- Link wrist -->
+            <body name="wrist" pos="0 0.0052 0.1349" quat="0.877583 -0.479426 0 0">
+              <joint name="wrist_flex" axis="1 0 0" range="-2.5 1.2" class="sts3215"/>
+              <inertial pos="-0.00852653 -0.0352279 -2.34622e-05" mass="0.0661321" diaginertia="3.45403e-05 2.39041e-05 1.94704e-05"/>
+              <geom class="visual" mesh="Wrist_Pitch_Roll" material="3d_printed"/>
+              <geom class="visual" mesh="Wrist_Pitch_Roll_Motor" material="sts3215"/>
+              <geom class="collision" mesh="Wrist_Pitch_Roll"/>
+              <!-- Link gripper -->
+              <body name="gripper" pos="0 -0.0601 0" quat="0.707109 0 0.707105 0">
+                <joint name="wrist_roll" axis="0 1 0" range="-3.14158 3.14158" class="sts3215"/>
+                <inertial pos="0.00552377 -0.0280167 0.000483583" mass="0.0929859" diaginertia="5.03136e-05 4.64098e-05 2.72961e-05"/>
+                <geom class="visual" mesh="Fixed_Jaw" material="3d_printed"/>
+                <geom class="visual" mesh="Fixed_Jaw_Motor" material="sts3215"/>
+                <!-- so100.urdf has no jaw collisions; they are added here so the jaws touch objects.
+                     The fixed jaw is split in two convex parts, as its single convex hull fills the gap between the jaws. -->
+                <geom class="collision" mesh="Fixed_Jaw_Collision_1"/>
+                <geom class="collision" mesh="Fixed_Jaw_Collision_2"/>
+                <!-- Link jaw -->
+                <body name="jaw" pos="-0.0202 -0.0244 0" quat="6.32679e-06 0 1 0">
+                  <joint name="gripper" axis="0 0 1" range="-0.2 2" class="sts3215"/>
+                  <inertial pos="-0.00161745 -0.0303473 0.000449646" mass="0.0202444" diaginertia="1.11265e-05 8.99651e-06 2.99548e-06"/>
+                  <geom class="visual" mesh="Moving_Jaw" material="3d_printed"/>
+                  <geom class="collision" mesh="Moving_Jaw"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <asset>
+    <mesh file="Base.stl"/>
+    <mesh file="Base_Motor.stl"/>
+    <mesh file="Rotation_Pitch.stl"/>
+    <mesh file="Rotation_Pitch_Motor.stl"/>
+    <mesh file="Upper_Arm.stl"/>
+    <mesh file="Upper_Arm_Motor.stl"/>
+    <mesh file="Lower_Arm.stl"/>
+    <mesh file="Lower_Arm_Motor.stl"/>
+    <mesh file="Wrist_Pitch_Roll.stl"/>
+    <mesh file="Wrist_Pitch_Roll_Motor.stl"/>
+    <mesh file="Fixed_Jaw.stl"/>
+    <mesh file="Fixed_Jaw_Motor.stl"/>
+    <mesh file="Moving_Jaw.stl"/>
+    <mesh file="Fixed_Jaw_Collision_1.stl"/>
+    <mesh file="Fixed_Jaw_Collision_2.stl"/>
+    <material name="3d_printed" rgba="1 0.82 0.12 1"/>
+    <material name="sts3215" rgba="0.1 0.1 0.1 1"/>
+  </asset>
+  <contact>
+    <!-- The base is welded to the world, so MuJoCo does not filter its contacts with its child.
+         The convex hulls of the base and the shoulder overlap at every shoulder_pan angle. -->
+    <exclude body1="base" body2="shoulder"/>
+  </contact>
+  <actuator>
+    <position class="sts3215" name="shoulder_pan" joint="shoulder_pan" forcerange="-3.35 3.35" ctrlrange="-2 2"/>
+    <position class="sts3215" name="shoulder_lift" joint="shoulder_lift" forcerange="-3.35 3.35" ctrlrange="0 3.5"/>
+    <position class="sts3215" name="elbow_flex" joint="elbow_flex" forcerange="-3.35 3.35" ctrlrange="-3.14158 0"/>
+    <position class="sts3215" name="wrist_flex" joint="wrist_flex" forcerange="-3.35 3.35" ctrlrange="-2.5 1.2"/>
+    <position class="sts3215" name="wrist_roll" joint="wrist_roll" forcerange="-3.35 3.35" ctrlrange="-3.14158 3.14158"/>
+    <position class="sts3215" name="gripper" joint="gripper" forcerange="-3.35 3.35" ctrlrange="-0.2 2"/>
+  </actuator>
+</mujoco>
