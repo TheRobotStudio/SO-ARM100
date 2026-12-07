@@ -62,7 +62,7 @@ You can find all optional for SO-100/SO-101 kits here:
 - from BrainUs :kr: [South Korea](https://www.brainus.io/)
 - from NeoBot :cn: [China](https://item.taobao.com/item.htm?ft=t&id=957685951340)
 - from Autodiscovery :eu: [EU](https://autodiscovery.eu/en/products/so-101-kit??utm_source=hf&utm_medium=shop&utm_content=web)
-
+- from MovMov :us: [US](https://movmov.store/products/movmov-duo) (They include **assembled SO-101 leader/follower pairs** and **electronics kits**)
 Additionally you can find SO-100 follower arm kit (without leader arm) on [Phospho](https://robots.phospho.ai). It can be especially useful if you own a VR headset.
 
 ## Sourcing Parts
