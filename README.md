@@ -254,6 +254,13 @@ Better structure and better grasp (both precision and power). No need to print s
 ![d2e57534a9e55a3d4dc0d644242cd044](https://github.com/user-attachments/assets/e814ed0a-72ce-43ad-80bf-5f03b7f16b90)
 
 [→ Find on XLeRobot](https://github.com/Vector-Wangel/XLeRobot/tree/main/hardware)
+
+#### 8. Support-Free Follower Arms
+Modified SO-100 and SO-101 follower parts that print without supports. Requires 2 additional M3x10 screws. Checked in the slicer and CAD only, not test-printed yet.
+
+[→ View README](Optional/Support_Free_Follower/README.md)
+
+<img src="Optional/Support_Free_Follower/comparison_so101.png" alt="Original and support-free SO-101 follower" width="300">
 </details>
 
 ## Debugging Motors
