@@ -10,10 +10,14 @@ This repository contains the URDF and MuJoCo (MJCF) files for the SO101 robot.
 
 ## Calibration Methods
 
-The MuJoCo file `scene.xml` supports two differenly calibrated SO101 robot files:
+The MuJoCo scene in `scene.xml` supports two zero poses.
 
-- **New Calibration (Default)**: Each joint's virtual zero is set to the **middle** of its joint range. Use -> `so101_new_calib.xml`. 
-- **Old Calibration**: Each joint's virtual zero is set to the configuration where the robot is **fully extended horizontally**. Use -> `so101_old_calib.xml`.
+- **New calibration (default)** uses the reference pose in `so101_new_calib.xml`.
+- **Old calibration** uses the fully extended horizontal pose in `so101_old_calib.xml`.
+
+A joint's zero pose defines the angle from which the model measures rotation. The limits can be asymmetric around zero. For example, the default follower model sets `wrist_roll` to a range of −2.74385 to +2.84121 radians.
+
+On a physical arm, the midpoint of the travel recorded during calibration can differ from the model's zero, particularly for `elbow_flex`. When comparing measured and simulated angles, check the joint angle at a shared reference pose. The model's limits alone cannot establish the physical stops or the offset for a particular arm.
 
 To switch between calibration methods, modify the included robot file in `scene.xml`.
 
