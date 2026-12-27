@@ -217,6 +217,8 @@ For bird’s‑eye views in single or bi‑manual setups.
 <img src="https://github.com/user-attachments/assets/a652e133-8672-448d-baa0-bdd494a0a515" height="200"> | <img src="media/overhead_cam_two_followers.png" height="200"> 
 | [Instructions](Optional/Overhead_Cam_Mount_Webcam/README.md) | [Instructions](Optional/Overhead_Cam_Mount_32x32_UVC_Module/README.md) 
 
+If the mount gets bumped, [What moved?](https://abdumutalipabay0.github.io/what-moved/) compares today's view with your LeRobot recording in the browser and shows which way to turn the camera back.
+
 #### 3. Base Mounts
 
 | Raised Leader Base | 4040 Aluminum Profile Mount |
