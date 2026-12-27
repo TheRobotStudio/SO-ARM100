@@ -254,6 +254,14 @@ Better structure and better grasp (both precision and power). No need to print s
 ![d2e57534a9e55a3d4dc0d644242cd044](https://github.com/user-attachments/assets/e814ed0a-72ce-43ad-80bf-5f03b7f16b90)
 
 [→ Find on XLeRobot](https://github.com/Vector-Wangel/XLeRobot/tree/main/hardware)
+
+
+#### 8. Screwdriver Attachment
+Turns the SO‑101 gripper servo into a screwdriver that holds 4 mm hex bits with magnets. Replaces the moving jaw and needs 4 M3x10 screws and 2 magnets (6x2 mm). Tested via teleoperation on hard drive screws.
+
+[→ View on GitHub](https://github.com/NurgalymSyzdykov/SO-ARM101_robotic_screwdriver)
+
+<img src="https://raw.githubusercontent.com/NurgalymSyzdykov/SO-ARM101_robotic_screwdriver/main/pictures/screwdriver_on_arm.png" alt="Screwdriver attachment" width="250">
 </details>
 
 ## Debugging Motors
