@@ -99,14 +99,14 @@
     </collision>
     <!-- Part motor_holder_so101_base_v1 -->
     <visual>
-      <origin xyz="-0.0675992 -0.000177759 0.0158499" rpy="1.5708 -1.5708 0"/>
+      <origin xyz="-0.0675992 -0.000077759 0.0158499" rpy="1.5708 -1.5708 0"/>
       <geometry>
         <mesh filename="assets/motor_holder_so101_base_v1.stl"/>
       </geometry>
       <material name="3d_printed"/>
     </visual>
     <collision>
-      <origin xyz="-0.0675992 -0.000177759 0.0158499" rpy="1.5708 -1.5708 0"/>
+      <origin xyz="-0.0675992 -0.000077759 0.0158499" rpy="1.5708 -1.5708 0"/>
       <geometry>
         <mesh filename="assets/motor_holder_so101_base_v1.stl"/>
       </geometry>
