@@ -241,6 +241,14 @@ Add touch sensing to your gripper.
 
 
 
+##### Checking the SO-101 camera views
+
+[![SO-101 recordings from 625 RoboColosseum trials](https://img.shields.io/badge/SO--101%20%C2%B7%20RoboColosseum-625%20trials-116B61)](https://physicalysis.com/tools/robocolosseum?arm=so101#heading "View the results on Physicalysis")
+
+Before fixing the wrist mount in place, check whether you can see both the fingertips and the target as the gripper closes. In the [cube-stacking recordings on Physicalysis](https://physicalysis.com/tools/robocolosseum?arm=so101&model=pi05&task=stack_cubes#trialView), open **Front** and **Wrist** on the same trial to compare the two views.
+
+RoboColosseum’s [camera viewer](https://github.com/RoboColosseum/robocolosseum-finetune-so101/blob/7733d412f45d634c10c297a9e86adcf7085d8162/tools/view_cameras.py) shows the two live feeds side by side at 640 × 480 and 30 fps by default.
+
 #### 6. Compliant Gripper
 Add some flexibility to your gripper by downloading the compliant gripper parts and printing them using a flexible filament like TPU 95A. 
 
