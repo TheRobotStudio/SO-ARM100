@@ -24,6 +24,7 @@ This guide provides step-by-step instructions for installing an **Overhead Camer
     - [Camera Mount Bottom](stl/cam_mount_bottom.stl) (1)
     - [Camera Mount Middle](stl/cam_mount_middle.stl) (1)
     - [Camera Mount Top](stl/cam_mount_top.stl) (1)
+    - [Leader Spacer Bottom](stl/leader_spacer_bottom.stl) (1, optional) - goes between the **Arm Bases** of two leader arms, giving them the same spacing and elevation from the desk as the follower arms.
 - **M2 Screws** (16) - these are the smaller screws that came with your Feetech servos.
 
 
